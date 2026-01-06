@@ -17100,3 +17100,33 @@ ul {
     opacity: 1;
   }
 }
+.material-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+
+/* 🔑 Clave del layout */
+.material-card--flex {
+  display: flex;
+  flex-direction: column;
+}
+
+.material-body {
+  padding: 1.25rem;
+  flex-grow: 1; /* empuja la imagen abajo */
+}
+
+.material-body h5 {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+/* 🔑 Todas las imágenes iguales */
+.material-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}

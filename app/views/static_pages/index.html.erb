@@ -66,7 +66,7 @@
     <div class="container">
       <div class="row gap-7 gap-xl-0">
         <!-- Lado izquierdo: etiqueta/folio -->
-        <div class="col-xl-4 col-xxl-4">
+        <div class="col-xl-3 col-xxl-3">
           <div class="d-flex align-items-center gap-7 py-2" data-aos="fade-right" data-aos-delay="100" data-aos-duration="1000">
             <span class="round-36 flex-shrink-0 text-dark rounded-circle bg-primary hstack justify-content-center fw-medium">01</span>
             <hr class="border-line">
@@ -75,21 +75,118 @@
         </div>
 
         <!-- Lado derecho: contenido -->
-        <div class="col-xl-8 col-xxl-7">
-          <div class="d-flex flex-column gap-9">
+        <div class="col-xl-9 col-xxl-9">
+          <div class="d-flex flex-column gap-1">
 
             <!-- Encabezado -->
-            <div class="row">
-              <div class="col-xxl-10">
-                <div class="d-flex flex-column gap-6" data-aos="fade-up" data-aos-delay="120" data-aos-duration="1000">
-                  <h2 id="" class="mb-0 h4">Materiales de construcción de alta calidad en los que puedes confiar.</h2>
-                  <p class="fs-5 mb-0">
-                    Al elegir un proveedor, considera su reputación, experiencia y las necesidades específicas de tu proyecto.
-                    Somos tu aliado estratégico para entregar a tiempo y con asesoría técnica.
-                  </p>
+            <div class="row g-4">
+
+            <!-- ACERO -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="material-card material-card--flex h-100">
+
+                <div class="material-body">
+                  <h5>Acero</h5>
+                  <p class="small mb-1">Varilla R-42 (todos los calibres)</p>
+                  <p class="small mb-1">Alambre recocido cal. 16</p>
+                  <p class="small mb-1">Alambrón 1/4"</p>
+                  <p class="small mb-1">Anillos</p>
+                  <p class="small mb-1">Clavo para madera (caja 25 kg)</p>
+                  <p class="small mb-1">Clavo para concreto (caja 25 kg)</p>
+                  <p class="small mb-1">Malla electrosoldada (todas las medidas)</p>
+                  <p class="small mb-1">Armex</p>
+                  <p class="small mb-0">Aceros estructurales</p>
                 </div>
+
+                <%= image_tag "backgrounds/acero.jpg",
+                      class: "material-img",
+                      alt: "Acero para construcción" %>
+
               </div>
             </div>
+
+            <!-- AGREGADOS -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="material-card material-card--flex h-100">
+                <div class="material-body">
+                  <h5>Agregados</h5>
+                  <p class="small mb-0">
+                    Material de mina y agregados reciclados.
+                  </p>
+                </div>
+
+                <%= image_tag "backgrounds/agregados.jpg",
+                      class: "material-img",
+                      alt: "Agregados para construcción" %>
+              </div>
+            </div>
+
+            <!-- CEMENTOS -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="material-card material-card--flex h-100">
+                <div class="material-body">
+                  <h5>Cementos y morteros</h5>
+                  <p class="small mb-0">Para obra gris y acabados.</p>
+                </div>
+
+                <%= image_tag "backgrounds/cementos.jpg",
+                      class: "material-img",
+                      alt: "Cementos y morteros" %>
+              </div>
+            </div>
+
+            <!-- BLOCK -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="material-card material-card--flex h-100">
+                <div class="material-body">
+                  <h5>Block</h5>
+                  <p class="small mb-0">
+                    Block para construcción en diferentes medidas.
+                  </p>
+                </div>
+
+                <%= image_tag "backgrounds/block.jpg",
+                      class: "material-img",
+                      alt: "Block estructural" %>
+              </div>
+            </div>
+
+            <!-- MADERA -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="material-card material-card--flex h-100">
+                <div class="material-body">
+                  <h5>Madera</h5>
+                  <p class="small mb-0">
+                    Madera para cimbra y estructura.
+                  </p>
+                </div>
+
+                <%= image_tag "backgrounds/madera.jpg",
+                      class: "material-img",
+                      alt: "Madera para construcción" %>
+              </div>
+            </div>
+
+            <!-- FERRETERÍA -->
+            <div class="col-sm-6 col-lg-4">
+              <div class="material-card material-card--flex h-100">
+
+                <div class="material-body">
+                  <h5>Ferretería y otros</h5>
+                  <p class="small mb-1">Ferretería y herramienta</p>
+                  <p class="small mb-1">Equipo de seguridad</p>
+                  <p class="small mb-1">Pinturas y complementos</p>
+                  <p class="small mb-0">Prefabricados</p>
+                </div>
+
+                <%= image_tag "backgrounds/ferreteria.jpg",
+                      class: "material-img",
+                      alt: "Ferretería y otros productos" %>
+
+              </div>
+            </div>
+
+          </div>
 
             <!-- Misión -->
             <div class="row">
