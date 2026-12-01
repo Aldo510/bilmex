@@ -1,0 +1,17 @@
+Nueva solicitud de cotización — Bilmex
+
+Nombre: <%= @quotation.nombre %>
+Correo: <%= @quotation.correo %>
+Teléfono: <%= @quotation.telefono.presence || "No indicado" %>
+
+Materiales:
+<% if @quotation.materiales.present? %>
+<% @quotation.materiales.each do |material| %>
+- <%= material %>
+<% end %>
+<% else %>
+Por definir
+<% end %>
+
+Detalle de la solicitud:
+<%= @quotation.mensaje %>

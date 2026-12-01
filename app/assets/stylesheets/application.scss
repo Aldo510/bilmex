@@ -173,3 +173,5 @@ button { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.quote-form .action:disabled { opacity: .65; cursor: wait; transform: none; }

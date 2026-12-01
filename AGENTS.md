@@ -12,6 +12,15 @@ Fecha de revisión: 30 de noviembre de 2026.
 - **No agregar tests**, infraestructura de pruebas ni dependencias para pruebas. Validar manualmente los cambios que se autoricen.
 - No publicar ni desplegar sin autorización explícita. No hacer refactors ajenos al cambio aprobado.
 
+## Atomicidad e idempotencia
+
+- Escribir código atómico: cada método, servicio y cambio debe resolver una responsabilidad concreta y mantener un alcance pequeño y coherente.
+- Cuando una operación modifique varios datos que deban persistirse juntos, usar una transacción adecuada: completar el conjunto o revertirlo sin dejar estados parciales.
+- Hacer idempotentes las operaciones que puedan repetirse por reintentos, doble clic, callbacks, jobs, seeds o solicitudes duplicadas: repetir la misma operación lógica no debe crear registros, envíos ni otros efectos secundarios duplicados.
+- Cuando sea necesario, usar identificadores de operación, restricciones únicas y controles de concurrencia apropiados. Deshabilitar un botón por sí solo no garantiza idempotencia del servidor.
+- No asumir que una transacción de base de datos puede revertir un correo o una llamada externa. Definir cómo se detectan duplicados y cómo se recupera una operación cuando el resultado del proveedor es incierto, sin prometer una entrega exactamente una vez si no se puede garantizar.
+- Aplicar estas medidas donde aporten una garantía necesaria y mantener la solución simple. No introducir infraestructura ni modificar flujos existentes fuera del alcance autorizado únicamente por esta regla.
+
 ## Prioridades indicadas por el cliente
 
 1. Presentar los materiales desde el inicio y facilitar inmediatamente una cotización.
@@ -34,7 +43,7 @@ El bloque publicado «¿Por qué BILMEX?» contiene: **Entrega en obra** («Llev
 - Rutas: `config/routes.rb`; actualmente no hay ruta para Nosotros.
 - Hay imágenes locales de materiales y fotografías en `app/assets/images/backgrounds/` y `app/assets/images/banner/`, además de logos en `app/assets/images/logos/`.
 - La vista mezcla materiales con contenido institucional y conserva secciones de plantilla con testimonios, nombres de equipo y FAQs genéricos en inglés. Comprobar su visibilidad antes de proponer su retiro.
-- La cabecera conserva un teléfono de ejemplo y un correo anterior. El usuario confirmó **ventas@bilmex.mx** como correo de cotizaciones. El formulario actual no define un destino de envío ni campos con `name`; no presentarlo como una cotización funcional.
+- La cabecera conserva un teléfono de ejemplo y un correo anterior. El usuario confirmó **ventas@bilmex.com.mx** como correo de cotizaciones. El formulario actual no define un destino de envío ni campos con `name`; no presentarlo como una cotización funcional.
 
 ## Colores
 
@@ -108,7 +117,7 @@ Ruta correcta: `app/assets/images/logos/`. Usar los recursos locales mediante `i
 
 El usuario autorizó implementar esta estructura y los temas claro/oscuro. Nosotros utiliza pestañas accesibles para Misión, Visión, Valores e Historia; mostrar solo un panel a la vez y conservar íntegro el contenido proporcionado. Mantener la navegación por teclado y los atributos ARIA. Para cambios posteriores fuera de este alcance, presentar propuesta y pedir aprobación.
 
-La cotización implementada prepara un mensaje mediante `mailto:` a ventas@bilmex.mx y abre el cliente de correo; no representa un envío automático desde Rails. Mantener esta explicación visible junto al formulario.
+La cotización utiliza un POST a `/cotizaciones`, validación en Rails y QuotationMailer mediante SMTP de Zoho (sin SDK de Mailjet ni yajl-ruby). Destinatario habitual: `ventas@bilmex.com.mx`; durante las pruebas el usuario autorizó `aldomaragui@gmail.com`, configurado en `.env` mediante `QUOTATIONS_TO_EMAIL`. El remitente se obtiene de `SMTP_USERNAME` (ventas@bilmex.com.mx), salvo `SMTP_FROM_EMAIL` explícito para un alias autorizado. Usar `SMTP_ADDRESS`, `SMTP_PORT` y `SMTP_PASSWORD` (contraseña de aplicación Zoho). Las variables MAILJET_* ya no se utilizan. Mostrar éxito solo si el proveedor acepta el envío; conservar los campos al fallar. No enviar correos reales de prueba sin autorización.
 
 ## Light mode, dark mode y selector de tema
 
@@ -125,7 +134,7 @@ La cotización implementada prepara un mensaje mediante `mailto:` a ventas@bilme
 
 - Redactar en español claro, orientado a quien compra materiales.
 - Conservar las especificaciones propias existentes; no inventar precios, stock, marcas, cobertura, entregas, certificaciones, testimonios ni cifras comerciales.
-- Correo confirmado por el usuario para cotizaciones: **ventas@bilmex.mx**. No sustituirlo por direcciones deducidas de los dominios.
+- Correo confirmado por el usuario para cotizaciones: **ventas@bilmex.com.mx**. No sustituirlo por direcciones deducidas de los dominios.
 - Confirmar teléfono, WhatsApp, dirección y horario antes de publicarlos.
 - El formulario debe dirigir las cotizaciones al correo confirmado. El correo destinatario por sí solo no configura SMTP ni autoriza a inventar credenciales. Distinguir entre abrir el cliente de correo con `mailto:` y realizar un envío desde Rails; informar cualquier configuración pendiente y nunca simular un envío exitoso.
 - Detectar textos y enlaces de plantilla, datos de ejemplo y botones sin destino. Proponer retirarlos o reemplazarlos; no hacerlo automáticamente.
@@ -156,4 +165,4 @@ La cotización implementada prepara un mensaje mediante `mailto:` a ventas@bilme
 
 - Las descripciones debajo de los títulos de las diez tarjetas deben conservar los textos del catálogo de https://bilmex.com.mx, verificados en el navegador. No abreviarlos ni reemplazarlos por redacción genérica sin indicación del usuario.
 
-- El formulario de cotización usa un checklist accesible de las diez categorías para seleccionar varias a la vez. Incluir todas las seleccionadas en el cuerpo del correo; no reemplazarlo por un selector de una sola opción.
+- El formulario de cotización usa un checklist accesible de las diez categorías para seleccionar varias a la vez. Incluir todas las seleccionadas en el correo enviado desde Rails; no reemplazarlo por un selector de una sola opción.

@@ -11,5 +11,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "static_pages#index"
+  post "cotizaciones", to: "quotations#create", as: :quotations
   get "static_pages/index"
 end

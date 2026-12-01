@@ -1,0 +1,13 @@
+<h1>Nueva solicitud de cotización</h1>
+<p>Se recibió una solicitud desde la página de Bilmex.</p>
+<p><strong>Nombre:</strong> <%= @quotation.nombre %></p>
+<p><strong>Correo:</strong> <%= @quotation.correo %></p>
+<p><strong>Teléfono:</strong> <%= @quotation.telefono.presence || "No indicado" %></p>
+<h2>Materiales</h2>
+<% if @quotation.materiales.present? %>
+  <ul><% @quotation.materiales.each do |material| %><li><%= material %></li><% end %></ul>
+<% else %>
+  <p>Por definir</p>
+<% end %>
+<h2>Detalle de la solicitud</h2>
+<%= simple_format(@quotation.mensaje) %>

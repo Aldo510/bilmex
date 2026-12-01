@@ -85,8 +85,9 @@
 </div>
   </div></section>
   <section id="cotizar" class="section quote-section" aria-labelledby="quote-title"><div class="site-container quote-grid">
-    <div class="quote-intro"><p class="eyebrow">Hablemos de tu proyecto</p><h2 id="quote-title">Tu próxima obra<br><span>empieza aquí.</span></h2><p>Cuéntanos qué materiales necesitas, las cantidades y dónde se encuentra tu obra.</p><a class="contact-email" href="mailto:ventas@bilmex.mx">ventas@bilmex.mx <%= render "shared/email_icon" %></a></div>
-    <form class="quote-form" action="mailto:ventas@bilmex.mx" method="post" enctype="text/plain" data-action="submit->landing#quote" data-turbo="false">
+    <div class="quote-intro"><p class="eyebrow">Hablemos de tu proyecto</p><h2 id="quote-title">Tu próxima obra<br><span>empieza aquí.</span></h2><p>Cuéntanos qué materiales necesitas, las cantidades y dónde se encuentra tu obra.</p><a class="contact-email" href="mailto:ventas@bilmex.com.mx">ventas@bilmex.com.mx <%= render "shared/email_icon" %></a></div>
+    <%= form_with url: quotations_path, method: :post, local: true, class: "quote-form", data: { action: "submit->landing#quote", turbo: false } do %>
+      <% if flash[:notice] || flash[:alert] %><p class="form-note" role="status"><%= flash[:notice] || flash[:alert] %></p><% end %>
       <div class="form-grid">
         <div><label for="quote-name">Nombre <span aria-hidden="true">*</span></label><input id="quote-name" name="nombre" autocomplete="name" required maxlength="120"></div>
         <div><label for="quote-email">Correo electrónico <span aria-hidden="true">*</span></label><input id="quote-email" name="correo" type="email" autocomplete="email" required maxlength="200"></div>
@@ -109,11 +110,11 @@
         </div>
       </fieldset>
       <div><label for="quote-message">¿Qué necesitas cotizar? <span aria-hidden="true">*</span></label><textarea id="quote-message" name="mensaje" rows="4" required maxlength="3000" placeholder="Materiales, cantidades y ubicación de la obra"></textarea></div>
-      <p class="form-note" id="quote-help">Al continuar se abrirá tu aplicación de correo con la solicitud preparada para ventas@bilmex.mx. Revisa el mensaje y envíalo desde ahí.</p>
-      <button class="action" type="submit" aria-describedby="quote-help">Preparar cotización por correo <%= render "shared/email_icon" %></button>
+      <p class="form-note" id="quote-help">Tu solicitud se enviará por correo a nuestro equipo. Usaremos tus datos de contacto para responder a tu cotización.</p>
+      <button class="action" type="submit" aria-describedby="quote-help" data-landing-target="submit">Enviar solicitud de cotización <%= render "shared/email_icon" %></button>
       <p class="form-note" role="status" data-landing-target="status"></p>
-      <noscript><p>También puedes escribir directamente a <a href="mailto:ventas@bilmex.mx">ventas@bilmex.mx</a>.</p></noscript>
-    </form>
+      <noscript><p>También puedes escribir directamente a <a href="mailto:ventas@bilmex.com.mx">ventas@bilmex.com.mx</a>.</p></noscript>
+    <% end %>
   </div></section>
 </main>
-<footer class="site-footer"><div class="site-container footer-inner"><%= link_to root_path, class: "brand", aria: { label: "Bilmex — inicio" } do %><%= image_tag "bilmexbg.png", alt: "Bilmex", width: 747, height: 333, loading: "lazy" %><% end %><p class="footer-description">Distribuidora de materiales de construcción. Acero, concreto, cemento y más — directo a tu obra.</p><div class="footer-contact"><h2>Contacto</h2><p>Ciudad de Mexico, Mexico</p><a href="mailto:ventas@bilmex.mx">ventas@bilmex.mx</a></div><small>© <%= Date.current.year %> Bilmex.</small></div></footer>
+<footer class="site-footer"><div class="site-container footer-inner"><%= link_to root_path, class: "brand", aria: { label: "Bilmex — inicio" } do %><%= image_tag "bilmexbg.png", alt: "Bilmex", width: 747, height: 333, loading: "lazy" %><% end %><p class="footer-description">Distribuidora de materiales de construcción. Acero, concreto, cemento y más — directo a tu obra.</p><div class="footer-contact"><h2>Contacto</h2><p>Ciudad de Mexico, Mexico</p><a href="mailto:ventas@bilmex.com.mx">ventas@bilmex.com.mx</a></div><small>© <%= Date.current.year %> Bilmex.</small></div></footer>
