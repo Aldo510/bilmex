@@ -166,3 +166,13 @@ La cotización utiliza un POST a `/cotizaciones`, validación en Rails y Quotati
 - Las descripciones debajo de los títulos de las diez tarjetas deben conservar los textos del catálogo de https://bilmex.com.mx, verificados en el navegador. No abreviarlos ni reemplazarlos por redacción genérica sin indicación del usuario.
 
 - El formulario de cotización usa un checklist accesible de las diez categorías para seleccionar varias a la vez. Incluir todas las seleccionadas en el correo enviado desde Rails; no reemplazarlo por un selector de una sola opción.
+
+## Actualización autorizada — contactos y antispam (4 de diciembre de 2026)
+
+- Orden vigente: hero → catálogo → ¿Por qué Bilmex? → Nosotros (título y pestañas) → cotizador. Esta instrucción sustituye el orden anterior.
+- Guardar en PostgreSQL las solicitudes válidas antes de notificar por SMTP; nunca descartar el contacto porque falle el correo.
+- Protección antispam local: token firmado vinculado a sesión con caducidad de dos horas, mínimo tres segundos de llenado, campo trampa y límite de cinco solicitudes cada tres minutos por IP. No garantiza eliminar todo el spam. El límite de Rails usa el cache store configurado; con memoria local es por proceso.
+- Idempotencia: clave única por formulario y huella del contenido. Reintentos del mismo formulario no crean contactos ni intentos SMTP duplicados. Un cambio de contenido con la misma clave produce conflicto. No reintentar automáticamente envíos fallidos o de resultado incierto.
+- /contacts es privado, con login y logout, sesión de una hora y contraseña almacenada como hash con sal en CONTACTS_ADMIN_PASSWORD_DIGEST. No versionar la contraseña ni su hash de producción. Limitar intentos de login.
+- Listado de 25 contactos por página, más recientes primero, tabla adaptable a móvil y estados precisos de SMTP. Excluir el área privada de indexación, caché y analítica.
+- No enviar correos reales durante verificaciones ni agregar tests.

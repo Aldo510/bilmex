@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["status", "submit"]
+  static targets = ["status", "submit", "token"]
 
   async quote(event) {
     event.preventDefault()
@@ -28,6 +28,8 @@ export default class extends Controller {
       }
       this.statusTarget.textContent = result.message
       form.reset()
+      this.tokenTarget.value = result.form_token
+      this.tokenTarget.defaultValue = result.form_token
     } catch (_) {
       this.statusTarget.textContent = "No pudimos confirmar el envío. Revisa tu conexión o escríbenos a ventas@bilmex.com.mx."
     } finally {

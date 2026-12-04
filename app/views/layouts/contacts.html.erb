@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <title>Contactos | Bilmex</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#FF6000" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#004A9B" media="(prefers-color-scheme: dark)">
+    <script>
+      (() => {
+        let preference = window.bilmexThemePreference || null;
+        try { preference = localStorage.getItem("bilmex-theme"); } catch (_) {}
+        preference = ["light", "dark"].includes(preference) ? preference : null;
+        window.bilmexThemePreference = preference;
+        const theme = preference || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+          meta.content = theme === "dark" ? "#004A9B" : "#FF6000";
+          meta.removeAttribute("media");
+        });
+      })();
+    </script>
+  <%= csrf_meta_tags %><%= csp_meta_tag %>
+  <%= favicon_link_tag "favicon.png", type: "image/png" %>
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head><body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"><div class="site-container header-inner contacts-header">
+    <%= link_to root_path, class: "brand brand-responsive", aria: { label: "Bilmex — inicio" } do %><picture><source media="(min-width: 576px)" srcset="<%= asset_path "bilmexbg.png" %>"><%= image_tag "favicon.png", alt: "Bilmex", width: 278, height: 267 %></picture><% end %>
+    <%= link_to "Volver al sitio", root_path, class: "contacts-back" %>
+    <div data-controller="theme"><button type="button" class="theme-toggle" data-action="theme#toggle" data-theme-target="button" aria-label="Cambiar tema"><span aria-hidden="true">☾</span></button></div>
+    <% if contacts_authenticated? %><%= button_to "Cerrar sesión", contacts_logout_path, method: :delete, class: "contacts-logout", data: { turbo: false } %><% end %>
+  </div></header>
+  <%= yield %>
+</body></html>

@@ -13,4 +13,8 @@ Rails.application.routes.draw do
   root "static_pages#index"
   post "cotizaciones", to: "quotations#create", as: :quotations
   get "static_pages/index"
+  get "contacts", to: "contacts#index"
+  get "contacts/login", to: "contact_sessions#new", as: :contacts_login
+  post "contacts/login", to: "contact_sessions#create"
+  delete "contacts/logout", to: "contact_sessions#destroy", as: :contacts_logout
 end

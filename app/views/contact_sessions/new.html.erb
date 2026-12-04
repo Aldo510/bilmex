@@ -1,0 +1,11 @@
+<main id="contenido" class="section contacts-main"><div class="site-container">
+  <div class="contacts-login">
+    <p class="eyebrow">Acceso privado</p><h1>Contactos Bilmex</h1>
+    <p>Ingresa la contraseña para consultar las solicitudes de cotización.</p>
+    <%= form_with url: contacts_login_path, method: :post, class: "quote-form", data: { turbo: false } do %>
+      <% if @error %><p class="access-error" role="alert"><%= @error %></p><% end %>
+      <div><%= label_tag :password, "Contraseña" %><%= password_field_tag :password, nil, required: true, autocomplete: "current-password", maxlength: 1024 %></div>
+      <%= button_tag "Ver contactos", type: "submit", class: "action" %>
+    <% end %>
+  </div>
+</div></main>

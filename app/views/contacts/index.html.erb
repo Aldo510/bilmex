@@ -1,0 +1,25 @@
+<main id="contenido" class="section contacts-main"><div class="site-container">
+  <div class="contacts-heading"><div><p class="eyebrow">Solicitudes de cotización</p><h1>Contactos</h1></div><p><%= @total %> solicitudes guardadas</p></div>
+  <% if @contacts.empty? %>
+    <div class="contacts-empty"><h2>Aún no hay contactos</h2><p>Las solicitudes válidas del formulario aparecerán aquí, incluso si falla la notificación por correo.</p></div>
+  <% else %>
+    <table class="contacts-table" role="table">
+      <caption>Solicitudes más recientes · página <%= @page %> de <%= @last_page %></caption>
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Nombre</th><th scope="col">Contacto</th><th scope="col">Materiales</th><th scope="col">Mensaje</th><th scope="col">Notificación</th></tr></thead>
+      <tbody><% @contacts.each do |contact| %><tr>
+        <td data-label="Fecha"><time datetime="<%= contact.created_at.iso8601 %>"><%= contact.created_at.in_time_zone("America/Mexico_City").strftime("%d/%m/%Y %H:%M") %></time></td>
+        <td data-label="Nombre"><strong><%= contact.nombre %></strong></td>
+        <td data-label="Contacto"><div><%= mail_to contact.correo %><% if contact.telefono.present? %><p><%= contact.telefono %></p><% end %></div></td>
+        <td data-label="Materiales"><%= contact.materiales.presence&.join(", ") || "Por definir" %></td>
+        <td data-label="Mensaje"><details><summary>Ver mensaje</summary><p class="contact-message"><%= contact.mensaje %></p></details></td>
+        <td data-label="Notificación"><span class="delivery-status delivery-<%= contact.delivery_status %>"><%= { "pending" => "Pendiente", "sending" => "Envío sin confirmar", "sent" => "Aceptado por SMTP", "failed" => "Error de envío", "uncertain" => "Envío sin confirmar" }.fetch(contact.delivery_status) %></span></td>
+      </tr><% end %></tbody>
+    </table>
+    <p class="form-note">«Aceptado por SMTP» indica que el servidor recibió el correo; no confirma su llegada a la bandeja del destinatario.</p>
+    <nav class="contacts-pagination" aria-label="Páginas de contactos">
+      <% if @page > 1 %><%= link_to "← Anterior", contacts_path(page: @page - 1), class: "contacts-page-link" %><% end %>
+      <span>Página <%= @page %> de <%= @last_page %></span>
+      <% if @page < @last_page %><%= link_to "Siguiente →", contacts_path(page: @page + 1), class: "contacts-page-link" %><% end %>
+    </nav>
+  <% end %>
+</div></main>
